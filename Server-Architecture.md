@@ -174,4 +174,13 @@ DATABASE_URL=postgresql://...
 
 ---
 
-*See also: [Socket.IO Documentation](https://socket.io/docs)*
+## See Also
+
+- [[WebSocket API]] - API reference for client-server communication
+- [[Game Loop]] - Understanding the game tick system _(coming soon)_
+- [[State Management]] - How server manages game state _(coming soon)_
+- [Socket.IO Documentation](https://socket.io/docs) - Official Socket.IO docs
+
+---
+
+[← Back to Home](Home)

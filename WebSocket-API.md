@@ -272,4 +272,14 @@ socket.timeout(5000).emit('action', data, (err, response) => {
 
 ---
 
-*See also: [Socket.IO Client API](https://socket.io/docs/v4/client-api/)*
+## See Also
+
+- [[Server Architecture]] - Understanding the server design
+- [[Game Loop]] - How the server processes game ticks _(coming soon)_
+- [[State Management]] - Game state synchronization _(coming soon)_
+- [Socket.IO Client API](https://socket.io/docs/v4/client-api/) - Official client API docs
+- [Socket.IO Server API](https://socket.io/docs/v4/server-api/) - Official server API docs
+
+---
+
+[← Back to Home](Home)
