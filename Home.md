@@ -7,18 +7,21 @@ This wiki contains documentation for the **Uncharted Lands** real-time multiplay
 ## 📚 Documentation Pages
 
 ### Server Development
+
 - **[[Server Architecture]]** - Server design, components, and infrastructure
 - **[[WebSocket API]]** - Complete API reference for client-server communication
 - **[[Game Loop]]** - Server-side game tick system _(coming soon)_
 - **[[State Management]]** - Managing game state and synchronization _(coming soon)_
 
 ### Game Systems
+
 - **[[Multiplayer System]]** - Player synchronization and networking _(coming soon)_
 - **[[Resource Processing]]** - Server-side resource calculations _(coming soon)_
 - **[[Combat System]]** - Server-authoritative combat mechanics _(coming soon)_
 - **[[Anti-Cheat]]** - Server-side validation and security _(coming soon)_
 
 ### Deployment
+
 - **[[Server Deployment]]** - Production deployment guide _(coming soon)_
 - **[[Scaling Strategy]]** - Horizontal scaling and load balancing _(coming soon)_
 - **[[Monitoring]]** - Server health and performance monitoring _(coming soon)_
@@ -28,11 +31,13 @@ This wiki contains documentation for the **Uncharted Lands** real-time multiplay
 ## 🚀 Quick Start
 
 ### Prerequisites
+
 - Node.js 18+
 - npm or pnpm
 - Access to shared PostgreSQL database
 
 ### Initial Setup
+
 ```bash
 # Clone the repository
 git clone https://github.com/KungRaseri/uncharted-lands.git
@@ -50,6 +55,7 @@ npm run dev
 ```
 
 ### Testing Connection
+
 ```bash
 # Server runs on port 3001 by default
 # Test WebSocket connection
@@ -61,6 +67,7 @@ node test-client.js
 ## 🎮 Server Overview
 
 The Uncharted Lands server is a **real-time multiplayer game server** that handles:
+
 - **WebSocket Communication** - Bidirectional real-time updates via Socket.IO
 - **Game Loop** - 60Hz tick system for smooth gameplay
 - **State Management** - Server-authoritative game state
@@ -68,6 +75,7 @@ The Uncharted Lands server is a **real-time multiplayer game server** that handl
 - **Resource Processing** - Settlement resource generation and updates
 
 ### Technology Stack
+
 - **Runtime**: Node.js 22.x + TypeScript
 - **WebSockets**: Socket.IO
 - **Architecture**: Event-driven with game loop
@@ -79,20 +87,26 @@ The Uncharted Lands server is a **real-time multiplayer game server** that handl
 ## 🔗 Key Concepts
 
 ### Event-Driven Architecture
+
 The server uses Socket.IO events for all client-server communication:
+
 - Client emits action events
 - Server validates and processes
 - Server broadcasts state updates to all clients
 
 ### Server-Authoritative Design
+
 All game logic is executed server-side:
+
 - Client sends input/intent
 - Server validates and calculates result
 - Server is source of truth for game state
 - Prevents cheating and ensures consistency
 
 ### Game Loop
+
 The server runs a continuous game loop:
+
 ```
 ┌─────────────────────────────┐
 │  Wait for next tick (16ms)  │
@@ -134,12 +148,15 @@ server/
 The server integrates with the SvelteKit client:
 
 ### Shared Database
+
 - Both use same Prisma schema from `client/prisma/`
 - Migrations managed by client project
 - Server has read/write access to same database
 
 ### WebSocket Connection
+
 Client connects via Socket.IO:
+
 ```typescript
 // Client-side
 import { io } from 'socket.io-client';
@@ -157,6 +174,7 @@ See [[WebSocket API]] for complete API reference.
 ## 🤝 Contributing
 
 When adding to this wiki:
+
 1. **Use descriptive page names** with proper capitalization
 2. **Link related pages** using `[[Page Name]]` syntax
 3. **Include code examples** with proper language tags
@@ -164,6 +182,7 @@ When adding to this wiki:
 5. **Document API changes** in the WebSocket API page
 
 ### Wiki Conventions
+
 - Page names use Title Case (e.g., "Server Architecture")
 - Use `[[Link Text]]` for internal wiki links
 - Code blocks should specify language: ` ```typescript `
@@ -179,4 +198,4 @@ When adding to this wiki:
 
 ---
 
-*Last updated: November 2025*
+_Last updated: November 2025_

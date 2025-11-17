@@ -7,6 +7,7 @@ This document describes the architecture of the Uncharted Lands game server.
 ## Overview
 
 The server is responsible for:
+
 - Real-time game state management
 - WebSocket communication with clients
 - Settlement resource processing
@@ -43,6 +44,7 @@ server/
 ### WebSocket Server
 
 Handles real-time bidirectional communication:
+
 - Player connections
 - Game state updates
 - Event broadcasting
@@ -51,6 +53,7 @@ Handles real-time bidirectional communication:
 ### Game Loop
 
 Server-side tick system:
+
 - Resource generation
 - Settlement updates
 - World state changes
@@ -59,6 +62,7 @@ Server-side tick system:
 ### State Management
 
 Centralized game state:
+
 - Player positions
 - Settlement data
 - Resource counts
@@ -72,26 +76,26 @@ Centralized game state:
 
 ```typescript
 // Connect to server
-socket.connect()
+socket.connect();
 
 // Join game
-socket.emit('join', { playerId, worldId })
+socket.emit('join', { playerId, worldId });
 
 // Player actions
-socket.emit('action', { type, data })
+socket.emit('action', { type, data });
 ```
 
 ### Server → Client
 
 ```typescript
 // Game state updates
-socket.emit('state-update', gameState)
+socket.emit('state-update', gameState);
 
 // Resource updates
-socket.emit('resource-update', { resources })
+socket.emit('resource-update', { resources });
 
 // Broadcasts to all players
-io.emit('world-event', { event })
+io.emit('world-event', { event });
 ```
 
 ---
@@ -135,11 +139,13 @@ DATABASE_URL=postgresql://...
 ## Scaling Considerations
 
 ### Horizontal Scaling
+
 - Use Socket.IO Redis adapter for multi-instance support
 - Share game state via Redis
 - Load balance with sticky sessions
 
 ### Vertical Scaling
+
 - Optimize game loop performance
 - Use worker threads for intensive calculations
 - Cache frequently accessed data
@@ -149,12 +155,14 @@ DATABASE_URL=postgresql://...
 ## Monitoring
 
 ### Metrics to Track
+
 - Active connections
 - Game tick performance
 - Memory usage
 - WebSocket errors
 
 ### Logging
+
 - Connection events
 - Game state changes
 - Error tracking

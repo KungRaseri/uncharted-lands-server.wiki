@@ -35,6 +35,7 @@ Return World ID + Stats
 ### Socket.IO Event: `create-world`
 
 **Request:**
+
 ```typescript
 {
   worldName: string;          // Required: Name of the world
@@ -46,6 +47,7 @@ Return World ID + Stats
 ```
 
 **Response:**
+
 ```typescript
 {
   success: boolean;
@@ -63,20 +65,25 @@ Return World ID + Stats
 ```
 
 **Example Usage:**
+
 ```javascript
-socket.emit('create-world', {
-  worldName: 'My New World',
-  seed: 12345,
-  width: 50,
-  height: 50
-}, (response) => {
-  if (response.success) {
-    console.log(`World created: ${response.worldId}`);
-    console.log('Stats:', response.stats);
-  } else {
-    console.error('Failed:', response.error);
+socket.emit(
+  'create-world',
+  {
+    worldName: 'My New World',
+    seed: 12345,
+    width: 50,
+    height: 50,
+  },
+  (response) => {
+    if (response.success) {
+      console.log(`World created: ${response.worldId}`);
+      console.log('Stats:', response.stats);
+    } else {
+      console.error('Failed:', response.error);
+    }
   }
-});
+);
 ```
 
 ## World Structure
@@ -91,6 +98,7 @@ socket.emit('create-world', {
 ### Database Schema
 
 **worlds:**
+
 - `id` - Unique identifier
 - `name` - World name
 - `serverId` - Server association
@@ -99,6 +107,7 @@ socket.emit('create-world', {
 - `temperatureSettings` - Noise configuration for temperature
 
 **regions:**
+
 - `id` - Unique identifier
 - `worldId` - Parent world
 - `name` - Region name (e.g., "Region 5,7")
@@ -108,6 +117,7 @@ socket.emit('create-world', {
 - `temperatureMap` - 10x10 temperature values (JSON)
 
 **tiles:**
+
 - `id` - Unique identifier
 - `regionId` - Parent region
 - `biomeId` - Determined biome
@@ -117,6 +127,7 @@ socket.emit('create-world', {
 - `temperature` - Average temp (°C)
 
 **plots:**
+
 - `id` - Unique identifier
 - `tileId` - Parent tile
 - `area` - Size in square units
@@ -133,6 +144,7 @@ socket.emit('create-world', {
 ### Default Settings
 
 **Elevation:**
+
 ```typescript
 {
   amplitude: 1,
@@ -144,6 +156,7 @@ socket.emit('create-world', {
 ```
 
 **Precipitation:**
+
 ```typescript
 {
   amplitude: 1,
@@ -155,6 +168,7 @@ socket.emit('create-world', {
 ```
 
 **Temperature:**
+
 ```typescript
 {
   amplitude: 1,
@@ -183,6 +197,7 @@ Biomes are determined by precipitation and temperature:
 4. Each biome has ranges for both parameters
 
 **Example Biomes:**
+
 - Desert: Low precipitation, high temperature
 - Tundra: Low precipitation, low temperature
 - Rainforest: High precipitation, high temperature
@@ -193,34 +208,41 @@ Biomes are determined by precipitation and temperature:
 Resources are calculated based on environmental factors:
 
 ### Solar Energy
+
 - Influenced by elevation (higher = more sun)
 - Reduced by precipitation (clouds)
 - Enhanced by temperature (warm = efficient)
 
 ### Wind Energy
+
 - Stronger at higher elevations
 - Enhanced by temperature differentials
 
 ### Food (Agriculture)
+
 - Requires adequate precipitation
 - Optimal temperature range (not too hot/cold)
 - Requires solar energy
 - Reduced in mountains
 
 ### Water
+
 - Directly from precipitation
 - Enhanced at lower elevations (collection)
 
 ### Wood (Forests)
+
 - Requires precipitation
 - Moderate temperatures
 - Lower elevations preferred
 
 ### Stone (Quarries)
+
 - Mountain regions (high elevation)
 - Exposed rock formations
 
 ### Ore (Mining)
+
 - Mountain regions only (elevation > 0.3)
 - Concentrated in high peaks
 
@@ -237,6 +259,7 @@ World creation uses batched database inserts for efficiency:
 ### Generation Time
 
 Typical generation times for a 100x100 world:
+
 - Noise generation: ~500ms
 - Biome determination: ~1-2s
 - Resource calculation: ~2-3s
@@ -268,37 +291,48 @@ To test world generation:
 
 ```javascript
 // Small test world
-socket.emit('create-world', {
-  worldName: 'Test World',
-  seed: 42,
-  width: 10,
-  height: 10
-}, (response) => {
-  console.log(response);
-});
+socket.emit(
+  'create-world',
+  {
+    worldName: 'Test World',
+    seed: 42,
+    width: 10,
+    height: 10,
+  },
+  (response) => {
+    console.log(response);
+  }
+);
 
 // Performance test - medium world
-socket.emit('create-world', {
-  worldName: 'Performance Test',
-  width: 100,
-  height: 100
-}, (response) => {
-  console.log(`Generated in ${response.stats.duration}ms`);
-});
+socket.emit(
+  'create-world',
+  {
+    worldName: 'Performance Test',
+    width: 100,
+    height: 100,
+  },
+  (response) => {
+    console.log(`Generated in ${response.stats.duration}ms`);
+  }
+);
 ```
 
 ## Troubleshooting
 
 ### "No biomes found in database"
+
 - Run database seeding: The biomes table must be populated first
 - Check database connection
 
 ### Generation takes too long
+
 - Reduce world size (try 50x50 instead of 100x100)
 - Check database connection latency
 - Verify batch sizes aren't too small
 
 ### Unrealistic terrain
+
 - Adjust noise parameters (scale function controls feature size)
 - Increase octaves for more detail (but slower generation)
 - Adjust persistence for smoother/rougher terrain
